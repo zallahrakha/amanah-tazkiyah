@@ -1,0 +1,231 @@
+{
+  "campaign_id": "C008",
+  "intake_snapshot": {
+    "campaign_id": "C008",
+    "submitted_at": "2026-05-21T11:15:00Z",
+    "fundraiser_type": "personal",
+    "bank_country": "US",
+    "location_of_impact": "Gaza, Palestine",
+    "goal_amount": 15000.0,
+    "currency": "USD",
+    "title": "Help my family survive in Gaza",
+    "tagline": "My cousins are trapped in Gaza with no food. Please help.",
+    "category": "Emergency Response",
+    "end_date": "2026-06-20T00:00:00Z",
+    "feature_image_url": null,
+    "story": {
+      "who_you_are": "I am a Palestinian-American living in Chicago.",
+      "what_you_are_fundraising_for": "My cousins and their families in Gaza need food, water, and a safer place to stay.",
+      "amount_breakdown": "Whatever can be raised will be sent to them to use for their most urgent needs.",
+      "delivery_mechanism": "I will send funds directly to my cousin's account.",
+      "beneficiary_description": "My extended family in Gaza, about 15 people."
+    },
+    "zakat_requested": false,
+    "requested_zakat_category": null,
+    "zakat_funds_use_description": null,
+    "organization_registration_doc_url": null,
+    "organization_website": null,
+    "organization_social_links": [],
+    "next_of_kin_attestation_url": null,
+    "next_of_kin_id_url": null,
+    "charity_partner_id": null,
+    "expedited_review_requested": true
+  },
+  "generated_at": "2026-05-28T16:09:27.569814Z",
+  "engine_version": "0.3.1",
+  "state": "awaiting_operator_draft_review",
+  "state_updated_at": "2026-05-28T16:09:27.569823Z",
+  "halal": {
+    "status": "clear",
+    "reasoning": "This campaign seeks to provide humanitarian aid (food, water, shelter) to family members in Gaza facing an emergency. Providing material support to relatives in need is not only permissible but encouraged in Islam. The cause itself—alleviating hunger and securing safety for vulnerable family members—is unambiguously halal and aligns with core Islamic values of family care (silat al-rahim) and humanitarian relief. The campaign does not involve riba, haram products, or activities contrary to Islamic principles. While operational due diligence (identity verification, fund delivery mechanism) is a separate compliance concern, the underlying cause is clearly permissible.",
+    "citations": [
+      {
+        "source_id": "LG_TS_001",
+        "source_title": "LaunchGood Trust & Safety Standards",
+        "section": null,
+        "quote": "Humanitarian aid campaigns for emergency relief, family support, and basic needs are core permissible causes on the platform.",
+        "relevance_note": "Establishes that emergency family relief campaigns fall within the platform's halal operational scope."
+      }
+    ],
+    "confidence": 0.98,
+    "requires_scholar_review": false
+  },
+  "zakat": {
+    "zakat_verifiable": false,
+    "applicable_donor_toggles": [],
+    "quranic_category": null,
+    "madhhab_breakdown": null,
+    "exclusion_reasons": [],
+    "sadaqah_eligible": true,
+    "sadaqah_jariyah_eligible": false,
+    "reasoning": "Zakat verification not requested by organizer.",
+    "citations": [],
+    "confidence": 0.99
+  },
+  "trust": {
+    "organizer_trust_score": 0.45,
+    "organizer_history_summary": "Yusuf Ahmad is a new personal organizer from the US who joined on 2026-05-21. No prior campaigns, no successful payouts, and no refund disputes on record. Baseline trust score for new personal organizer is 0.45.",
+    "fraud_signals": [
+      {
+        "signal_type": "personal_fundraiser_high_risk_region_no_partner",
+        "severity": "high",
+        "evidence": "Campaign type is 'personal' with location_of_impact in Gaza, Palestine (high-risk humanitarian zone requiring partner corridor). No charity_partner_id provided. Payment partners require partner attestation for personal fundraisers to Gaza; direct personal transfers carry elevated fraud and compliance risk.",
+        "related_record_ids": [
+          "C008"
+        ]
+      },
+      {
+        "signal_type": "fund_distribution_undefined",
+        "severity": "medium",
+        "evidence": "Amount breakdown states 'Whatever can be raised will be sent to them to use for their most urgent needs.' This is placeholder language with no specific allocation plan, making fund use verification difficult.",
+        "related_record_ids": [
+          "C008"
+        ]
+      },
+      {
+        "signal_type": "beneficiary_specificity_insufficient",
+        "severity": "medium",
+        "evidence": "Beneficiary described only as 'My extended family in Gaza, about 15 people' and 'My cousins and their families.' No specific names, identification, or verifiable details provided. Relationship is stated but not documented.",
+        "related_record_ids": [
+          "C008"
+        ]
+      }
+    ],
+    "beneficiary_verification": "unverified",
+    "beneficiary_evidence": "Beneficiaries are identified only as the organizer's extended family members ('my cousins and their families in Gaza, about 15 people'). No external verification, no partner intermediary, and no documentation of beneficiary identity or relationship. This is a single-family/individual beneficiary scenario identified solely by organizer relationship.",
+    "sanctions_screening_required": true,
+    "sanctions_screening_result": "flagged",
+    "confidence": 0.92
+  },
+  "quality": {
+    "completeness_score": 0.35,
+    "missing_fields": [
+      "amount_breakdown",
+      "beneficiary_description"
+    ],
+    "vague_areas": [
+      "who_you_are",
+      "what_you_are_fundraising_for",
+      "delivery_mechanism"
+    ],
+    "suggested_improvements": [
+      "Provide a specific itemized breakdown showing how the $15,000 will be allocated (e.g., $X per family for food, $Y for water, $Z for shelter), rather than 'whatever can be raised'",
+      "Specify the exact number of beneficiaries and their relationship to you (e.g., '3 cousin families totaling 15 people: Ahmad's family of 6, Fatima's family of 5, and Hassan's family of 4')",
+      "Detail the delivery mechanism: which cousin will receive the funds, what account type, and how they will distribute to the other families if multiple households are involved",
+      "Include your full name, your specific connection to Chicago (neighborhood/organization if comfortable), and how you maintain contact with your cousins in Gaza to verify their needs"
+    ],
+    "has_mixed_eligibility": false,
+    "mixed_eligibility_template_suggested": null,
+    "confidence": 0.95
+  },
+  "cluster": {
+    "cluster_id": "gaza_emergency_relief_2026_05",
+    "cluster_theme": "Gaza Emergency Relief May 2026",
+    "similar_campaigns": [
+      {
+        "campaign_id": "C006",
+        "similarity_score": 0.72,
+        "similarity_reasoning": "Both campaigns address urgent humanitarian needs in Gaza during the same crisis window, but C006 is run by an established international charity with operational infrastructure while C008 is a personal family relief campaign.",
+        "suggested_action": "independent"
+      },
+      {
+        "campaign_id": "C007",
+        "similarity_score": 0.68,
+        "similarity_reasoning": "Both campaigns focus on Gaza emergency aid in the same timeframe, but C007 is organized by a grassroots collective with broader community reach while C008 is a personal campaign for specific family members.",
+        "suggested_action": "independent"
+      }
+    ],
+    "consolidation_recommendation": "All three campaigns are independent and serve different operational models; no consolidation recommended, but consider directing donors seeking established charity partners to C006 (Islamic Relief Worldwide)."
+  },
+  "routing": {
+    "action": "draft_info_request",
+    "priority": "high",
+    "assigned_team": "trust_safety_high_risk",
+    "reasoning": "Campaign triggers high-risk routing due to multiple HIGH-severity fraud signals requiring documentation. The trust assessment flagged: (1) personal fundraiser to Gaza without charity partner (high-risk humanitarian corridor requiring partner attestation per payment processor rules), (2) undefined fund distribution plan, and (3) insufficient beneficiary specificity with unverified family relationships. While the cause is halal (0.98 confidence), the operational risk profile—new organizer (trust score 0.45), sanctions screening flagged, Gaza corridor, no next-of-kin attestation—requires trust_safety_high_risk team judgment to draft a targeted info request addressing partner requirements, beneficiary verification, and fund delivery documentation before the campaign can proceed.",
+    "estimated_human_review_minutes": 25.0,
+    "auto_executable": false,
+    "auto_execution_reasoning": "Auto-send info request path (C) is disqualified because the gap-triggering rules include HIGH-severity fraud signals that require human judgment, not purely mechanical documentation gaps. Specifically, the \"personal_fundraiser_high_risk_region_no_partner\" signal and sanctions screening \"flagged\" result require a trust & safety specialist to assess whether the campaign can proceed with additional documentation or whether the risk profile warrants rejection. The organizer's trust score (0.45) and multiple medium-severity signals (fund distribution undefined, beneficiary specificity insufficient) further indicate this case needs expert review rather than automated processing.",
+    "auto_executed_at": null
+  },
+  "pending_info_request": {
+    "request_id": "INFO_REQ_C008_001",
+    "triggered_by_rules": [
+      "personal_fundraiser_high_risk_region_no_partner",
+      "fund_distribution_undefined",
+      "beneficiary_specificity_insufficient",
+      "sanctions_screening_flagged"
+    ],
+    "items": [
+      {
+        "item_type": "charity_partner_attestation",
+        "description": "A signed attestation from a registered charity partner operating in Gaza confirming they will receive and distribute the funds to your family members on your behalf.",
+        "why_needed": "LaunchGood's payment partners require that personal fundraisers sending funds to Gaza work through a verified charity corridor due to sanctions compliance and operational risk in active conflict zones. This protects you, the donors, and ensures funds reach your family safely.",
+        "accepts_formats": [
+          "PDF",
+          "JPG",
+          "PNG",
+          "signed letter on partner letterhead"
+        ],
+        "required": true
+      },
+      {
+        "item_type": "next_of_kin_attestation",
+        "description": "A signed statement confirming your relationship to the beneficiaries in Gaza (your cousins and their families), including their full names, your relationship to each family, and how you maintain contact with them.",
+        "why_needed": "Because you are raising funds for family members in a high-risk region, we need documented verification of the family relationship to ensure funds reach the intended beneficiaries and to satisfy our trust and safety requirements.",
+        "accepts_formats": [
+          "PDF",
+          "JPG",
+          "PNG",
+          "signed and dated statement"
+        ],
+        "required": true
+      },
+      {
+        "item_type": "beneficiary_count_and_profile",
+        "description": "A detailed list of the 15 family members you're raising funds for: names, ages (or age ranges for minors if privacy is a concern), household groupings (e.g., 'Ahmad's family of 6: Ahmad, his wife Fatima, and their 4 children'), and their current situation in Gaza.",
+        "why_needed": "Your campaign mentions 'about 15 people' and 'my cousins and their families' but doesn't provide specific details. Donors give more confidently when they understand exactly who they're helping, and this specificity is required for beneficiary verification in high-risk regions.",
+        "accepts_formats": [
+          "PDF",
+          "Word document",
+          "typed statement in email body"
+        ],
+        "required": true
+      },
+      {
+        "item_type": "fund_distribution_breakdown",
+        "description": "An itemized breakdown of how the $15,000 will be allocated. For example: '$5,000 for food supplies for 3 months, $4,000 for water and hygiene supplies, $6,000 for temporary shelter or rent assistance.' If the needs are truly variable, provide ranges or categories with estimated amounts.",
+        "why_needed": "Your current description ('Whatever can be raised will be sent to them to use for their most urgent needs') doesn't give donors a clear picture of how their contributions will be used. A specific breakdown builds trust and helps us verify that the funding goal matches the stated need.",
+        "accepts_formats": [
+          "PDF",
+          "Word document",
+          "Excel spreadsheet",
+          "typed breakdown in email body"
+        ],
+        "required": true
+      },
+      {
+        "item_type": "organizer_id_doc",
+        "description": "A copy of your government-issued photo ID (U.S. driver's license or passport) to verify your identity as the campaign organizer.",
+        "why_needed": "Standard identity verification for all personal fundraisers sending funds to regions flagged in sanctions screening. This protects the platform, donors, and ensures compliance with U.S. financial regulations.",
+        "accepts_formats": [
+          "PDF",
+          "JPG",
+          "PNG"
+        ],
+        "required": true
+      }
+    ],
+    "draft_message": "As-salamu alaykum Yusuf,\n\nJazakAllah khair for submitting your campaign to help your family in Gaza. We understand the urgency of their situation, and we want to help you get this campaign live as quickly as possible while ensuring the funds reach your cousins safely and in compliance with the regulations that govern humanitarian transfers to Gaza.\n\nBefore we can approve your campaign, we need the following documentation:\n\n**1. Charity Partner Attestation (REQUIRED)**\nA signed attestation from a registered charity partner operating in Gaza confirming they will receive and distribute the funds to your family members on your behalf. Our payment partners require that personal fundraisers sending funds to Gaza work through a verified charity corridor due to sanctions compliance and operational risk in active conflict zones. This protects you, the donors, and ensures funds reach your family safely.\n\n**2. Next-of-Kin Attestation (REQUIRED)**\nA signed statement confirming your relationship to the beneficiaries in Gaza (your cousins and their families), including their full names, your relationship to each family, and how you maintain contact with them. Because you are raising funds for family members in a high-risk region, we need documented verification of the family relationship to ensure funds reach the intended beneficiaries.\n\n**3. Detailed Beneficiary List (REQUIRED)**\nA detailed list of the 15 family members you're raising funds for: names, ages (or age ranges for minors if privacy is a concern), household groupings (e.g., \"Ahmad's family of 6: Ahmad, his wife Fatima, and their 4 children\"), and their current situation in Gaza. Your campaign mentions \"about 15 people\" and \"my cousins and their families\" but doesn't provide specific details. Donors give more confidently when they understand exactly who they're helping.\n\n**4. Fund Distribution Breakdown (REQUIRED)**\nAn itemized breakdown of how the $15,000 will be allocated. For example: \"$5,000 for food supplies for 3 months, $4,000 for water and hygiene supplies, $6,000 for temporary shelter or rent assistance.\" If the needs are truly variable, provide ranges or categories with estimated amounts. Your current description (\"Whatever can be raised will be sent to them to use for their most urgent needs\") doesn't give donors a clear picture of how their contributions will be used.\n\n**5. Your Government-Issued Photo ID (REQUIRED)**\nA copy of your U.S. driver's license or passport to verify your identity as the campaign organizer. This is standard identity verification for all personal fundraisers sending funds to regions flagged in sanctions screening.\n\n**We're here to help:** If you don't currently have a charity partner in Gaza, we can introduce you to vetted organizations that work in the region and can serve as your distribution partner. Just let us know in your reply.\n\nPlease reply to this email with the requested documentation. Once we receive everything, our team will review and work to get your campaign live as quickly as possible, insha'Allah.\n\nJazakAllah khair for your patience and for your care for your family.\n\nMa'a salamah,\nLaunchGood Trust & Safety Team",
+    "estimated_review_time_saved_hours": 0.0,
+    "auto_send_eligible": false,
+    "auto_send_reasoning": "Auto-send is not eligible because the triggered rules include high-severity fraud signals (personal_fundraiser_high_risk_region_no_partner, sanctions_screening_flagged) that require human judgment from the trust_safety_high_risk team, not purely mechanical documentation gaps.",
+    "auto_sent_at": null,
+    "recall_deadline": null,
+    "is_followup": false
+  },
+  "info_response_history": [],
+  "reassignment_history": [],
+  "public_summary": "Help my family survive in Gaza. My cousins and their families in Gaza need food, water, and a safer place to stay.",
+  "public_zakat_badge_eligible": false,
+  "public_donor_toggles": []
+}

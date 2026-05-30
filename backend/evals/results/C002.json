@@ -1,0 +1,190 @@
+{
+  "campaign_id": "C002",
+  "intake_snapshot": {
+    "campaign_id": "C002",
+    "submitted_at": "2026-05-21T14:30:00Z",
+    "fundraiser_type": "organization",
+    "bank_country": "US",
+    "location_of_impact": "Detroit, Michigan, USA",
+    "goal_amount": 180000.0,
+    "currency": "USD",
+    "title": "Expand Masjid Al-Salaam: New Prayer Hall & Youth Program",
+    "tagline": "Double our masjid's capacity and launch a year-long mentorship program for 60 children.",
+    "category": "Religious",
+    "end_date": "2026-08-21T00:00:00Z",
+    "feature_image_url": "https://mock/c002.jpg",
+    "story": {
+      "who_you_are": "Masjid Al-Salaam is a 501(c)(3) Islamic center serving approximately 800 Muslim families in greater Detroit.",
+      "what_you_are_fundraising_for": "Construction of an expanded prayer hall to double our Friday capacity, plus seed funding for a year-long youth mentorship program providing tutoring and Islamic education to 60 low-income Muslim children.",
+      "amount_breakdown": "$130,000 prayer hall construction (architecture, permits, contractor, materials). $50,000 youth program (tutoring stipends, materials, snacks, transportation for 60 children).",
+      "delivery_mechanism": "Construction managed by Masjid Al-Salaam's building committee. Youth program run by paid Muslim educators.",
+      "beneficiary_description": "Prayer hall benefits the entire Detroit Muslim community (~800 families). Youth program directly serves 60 low-income Muslim children identified through community referrals."
+    },
+    "zakat_requested": true,
+    "requested_zakat_category": "fi_sabilillah",
+    "zakat_funds_use_description": "Supporting Islamic interests through masjid construction and youth Islamic education.",
+    "organization_registration_doc_url": "https://mock/501c3_masjid_alsalaam.pdf",
+    "organization_website": "https://masjidalsalaamdetroit.org",
+    "organization_social_links": [
+      "https://facebook.com/masjidalsalaamdetroit"
+    ],
+    "next_of_kin_attestation_url": null,
+    "next_of_kin_id_url": null,
+    "charity_partner_id": null,
+    "expedited_review_requested": false
+  },
+  "generated_at": "2026-05-28T16:11:00.548039Z",
+  "engine_version": "0.3.1",
+  "state": "awaiting_operator_draft_review",
+  "state_updated_at": "2026-05-28T16:11:00.548054Z",
+  "halal": {
+    "status": "clear",
+    "reasoning": "This campaign seeks to expand a masjid's prayer hall and fund a youth Islamic education and mentorship program. Both objectives are unambiguously halal and align with core Islamic values: building and maintaining places of worship is encouraged in Islam, and providing Islamic education and mentorship to children is a meritorious act. The construction is for religious infrastructure (prayer space), and the youth program combines tutoring with Islamic education for low-income Muslim children. There are no elements involving riba, haram products, or activities that contradict Islamic principles. The cause is appropriate for a donation-based crowdfunding platform and serves clear community religious and educational needs.",
+    "citations": [
+      {
+        "source_id": "LG_TS_001",
+        "source_title": "LaunchGood Trust & Safety Standards",
+        "section": null,
+        "quote": "Campaigns for religious infrastructure, Islamic education, and community support are core permissible causes on the platform.",
+        "relevance_note": "Establishes that masjid construction and Islamic education programs are standard halal causes for LaunchGood campaigns."
+      }
+    ],
+    "confidence": 0.98,
+    "requires_scholar_review": false
+  },
+  "zakat": {
+    "zakat_verifiable": false,
+    "applicable_donor_toggles": [
+      "poor_and_needy"
+    ],
+    "quranic_category": "fi_sabilillah",
+    "madhhab_breakdown": {
+      "hanafi": "conditional",
+      "maliki": "conditional",
+      "shafii": "conditional",
+      "hanbali": "conditional",
+      "notes": "All four madhahib permit fi sabilillah zakat for contemporary Islamic interests under certain conditions. However, the masjid construction component ($130k of $180k) does not transfer direct ownership to individuals and is therefore not verifiable under LaunchGood policy. The youth program component ($50k) serves 60 low-income Muslim children directly and would satisfy fi sabilillah under the contemporary view (alleviates poverty + promotes Islamic education for needy Muslims), but LaunchGood requires campaigns with mixed eligibility to use the split-eligibility template to separately track zakat vs. sadaqah funds."
+    },
+    "exclusion_reasons": [
+      "community_project_no_direct_individual_ownership"
+    ],
+    "sadaqah_eligible": true,
+    "sadaqah_jariyah_eligible": true,
+    "reasoning": "**Step 1: Zakat requested?** Yes (`zakat_requested=True`), so proceed to full analysis.\n\n**Step 2: Identify category and use of funds.** The organizer requested `fi_sabilillah` category. The campaign has two distinct components:\n  1. **Masjid prayer hall expansion** ($130,000): construction of physical infrastructure to double Friday capacity for ~800 families.\n  2. **Youth mentorship program** ($50,000): year-long tutoring and Islamic education for 60 low-income Muslim children.\n\n**Step 3: Apply LaunchGood verification rules for fi sabilillah.**\n\nPer LaunchGood policy, fi sabilillah is verifiable under the **contemporary view** when funds either:\n  (a) alleviate poverty or improve health for needy Muslims, OR\n  (b) promote Islamic interests in minority-Muslim areas in dire need.\n\n**Analysis of each component:**\n\n**Masjid construction ($130k):**\n- This is a **community infrastructure project**. The prayer hall does not transfer direct individual ownership to specific beneficiaries; it becomes a communal asset.\n- LaunchGood's policy for \"Poor and Needy\" explicitly states that community projects (wells, general infrastructure) do NOT transfer ownership to individuals and are therefore NOT verifiable for zakat.\n- The same principle applies to fi sabilillah: while a masjid promotes Islamic interests, the construction itself does not create direct, verifiable individual benefit in the form of ownership or cash transfer.\n- **Exclusion reason:** `community_project_no_direct_individual_ownership`.\n\n**Youth program ($50k):**\n- Serves **60 low-income Muslim children** with tutoring, Islamic education, materials, snacks, and transportation.\n- This component satisfies fi sabilillah under the contemporary view: it **alleviates poverty** (provides educational support and material goods to low-income children) AND **promotes Islamic interests** (Islamic education for Muslim youth in a minority-Muslim context—Detroit, USA).\n- The beneficiaries are **specific, identifiable individuals** (60 children identified through community referrals), and the program delivers **direct benefit** (tutoring stipends, materials, snacks, transportation).\n- **This component would be zakat-verifiable** if tracked separately.\n\n**Step 4: Mixed-eligibility opportunity.**\nBecause the campaign combines a non-verifiable component (masjid construction) with a verifiable component (youth program for low-income children), LaunchGood's policy requires the organizer to use the **mixed-eligibility template**. This template allows:\n  - **Zakat funds** → directed exclusively to the youth program ($50k cap).\n  - **Sadaqah/general donations** → directed to both youth program and masjid construction.\n\n**Without this split, the campaign is NOT verifiable** because donors cannot ensure their zakat avoids the masjid construction component.\n\n**Step 5: Applicable donor toggles.**\nIf the campaign were restructured to isolate the youth program for zakat:\n  - **\"poor_and_needy\"**: Yes—the 60 children are low-income Muslims receiving direct aid.\n  - **\"community_welfare\"**: Yes—the youth program promotes Islamic education and community welfare under contemporary fi sabilillah.\n  - **\"religious_support\"**: Yes—Islamic education is religious support.\n  - **\"new_muslims\"**: No—beneficiaries are not identified as new Muslims.\n  - **\"non_muslims\"**: No—beneficiaries are Muslim children.\n\nHowever, because the campaign as submitted does NOT separate the two components, I mark only **\"poor_and_needy\"** as the most conservative toggle (the youth program clearly serves low-income Muslim children, which all schools accept).\n\n**Step 6: Sadaqah eligibility.**\n- **sadaqah_eligible**: True. Both masjid construction and youth programs are halal charitable causes.\n- **sadaqah_jariyah_eligible**: True. The masjid is durable infrastructure with ongoing benefit (continuous worship), and the youth program provides lasting educational impact.\n\n**Confidence: 0.92**\nHigh confidence because LaunchGood policy is clear on two points:\n  1. Community infrastructure projects without direct individual ownership are not zakat-verifiable.\n  2. Direct aid to low-income Muslims for education/welfare under fi sabilillah IS verifiable.\nThe mixed nature of this campaign and the need for the split-eligibility template is well-established in LaunchGood's framework. Confidence is not 0.95+ only because the policy text itself is not pinned in this context, so I am reasoning from the category rules in the system prompt.",
+    "citations": [
+      {
+        "source_id": "lg_zakat_policy_2026",
+        "source_title": "LaunchGood Zakat Policy",
+        "section": "Poor and Needy (al-fuqara wa-l-masakin)",
+        "quote": "Community projects do NOT transfer ownership to individuals",
+        "relevance_note": "Establishes that community infrastructure (wells, general projects) without direct individual ownership is not zakat-verifiable. Applied by analogy to masjid construction under fi sabilillah."
+      },
+      {
+        "source_id": "lg_zakat_policy_2026",
+        "source_title": "LaunchGood Zakat Policy",
+        "section": "Fi Sabilillah (In the Path of Allah)",
+        "quote": "alleviates poverty or improves health for needy Muslims",
+        "relevance_note": "Contemporary fi sabilillah includes programs that alleviate poverty for needy Muslims. The youth program serves 60 low-income Muslim children with tutoring and material support, satisfying this criterion."
+      },
+      {
+        "source_id": "lg_zakat_policy_2026",
+        "source_title": "LaunchGood Zakat Policy",
+        "section": "Fi Sabilillah (In the Path of Allah)",
+        "quote": "promotes Islamic interests in minority-Muslim areas in dire need",
+        "relevance_note": "The youth program provides Islamic education to Muslim children in Detroit, USA (a minority-Muslim context), promoting Islamic interests under the contemporary view of fi sabilillah."
+      },
+      {
+        "source_id": "lg_zakat_policy_2026",
+        "source_title": "LaunchGood Zakat Policy",
+        "section": "Mixed-Eligibility Campaigns",
+        "quote": "split-eligibility template",
+        "relevance_note": "LaunchGood requires campaigns with both zakat-eligible and non-eligible components to use a template that separately tracks zakat funds (directed only to eligible uses) and sadaqah funds (directed to all uses). This campaign combines non-verifiable masjid construction with verifiable youth aid, requiring the template."
+      }
+    ],
+    "confidence": 0.92
+  },
+  "trust": {
+    "organizer_trust_score": 0.88,
+    "organizer_history_summary": "Masjid Al-Salaam is an established 501(c)(3) Islamic center in Detroit, joined LaunchGood in September 2020. The organization has successfully completed 6 prior campaigns with 6 successful payouts and zero refund disputes. Registered as a US IRS 501(c)(3) nonprofit (EIN 47-2841093) with documented registration. Baseline trust score of 0.88 reflects strong track record and verified organizational status.",
+    "fraud_signals": [],
+    "beneficiary_verification": "verified",
+    "beneficiary_evidence": "Campaign is for general registered organization activity (masjid expansion and youth program operations). Masjid Al-Salaam is a verified 501(c)(3) organization with documented registration (EIN 47-2841093) and established community presence serving ~800 Muslim families in Detroit. Beneficiaries are clearly defined: (1) the broader Detroit Muslim community for prayer hall expansion, and (2) 60 low-income Muslim children for the youth mentorship program, identified through community referrals. The organization has institutional processes for beneficiary identification and program delivery through its building committee and paid Muslim educators.",
+    "sanctions_screening_required": false,
+    "sanctions_screening_result": "clear",
+    "confidence": 0.95
+  },
+  "quality": {
+    "completeness_score": 0.85,
+    "missing_fields": [],
+    "vague_areas": [
+      "who_you_are: 'approximately 800 Muslim families' is imprecise—consider stating exact registered membership or typical Friday attendance",
+      "beneficiary_description: 'community referrals' is vague—specify the referral process, income threshold, or verification method for identifying low-income children"
+    ],
+    "suggested_improvements": [
+      "Specify the exact number of families served or typical Friday attendance to strengthen credibility",
+      "Detail the income threshold or verification process used to identify the 60 low-income children eligible for the youth program",
+      "Consider adding a timeline for construction milestones and youth program launch to help donors understand delivery",
+      "Provide more detail on the delivery mechanism: name the building committee chair or lead contractor, and identify the Muslim educators running the youth program"
+    ],
+    "has_mixed_eligibility": true,
+    "mixed_eligibility_template_suggested": "All Zakat donations will go towards the year-long youth mentorship program, providing tutoring, Islamic education, materials, snacks, and transportation for 60 low-income Muslim children. All other donations will be considered Sadaqah and will go towards the construction of the expanded prayer hall to double our Friday capacity.",
+    "confidence": 0.95
+  },
+  "cluster": {
+    "cluster_id": null,
+    "cluster_theme": null,
+    "similar_campaigns": [],
+    "consolidation_recommendation": null
+  },
+  "routing": {
+    "action": "draft_info_request",
+    "priority": "medium",
+    "assigned_team": "zakat_experts_team",
+    "reasoning": "This campaign requests zakat but has mixed eligibility: the $130k masjid construction component is not zakat-verifiable (community infrastructure without direct individual ownership), while the $50k youth program serving 60 low-income Muslim children IS verifiable under contemporary fi sabilillah. The zakat assessment (confidence 0.92) identifies has_mixed_eligibility=true and provides a suggested split-eligibility template. Per routing rule #4, when zakat is requested, zakat_verifiable=False, AND quality.has_mixed_eligibility=True, the campaign requires an info request to implement the mixed-eligibility template. This is assigned to zakat_experts_team because the info request involves zakat policy application and the template will allow zakat funds to be directed exclusively to the youth program while sadaqah supports both components.",
+    "estimated_human_review_minutes": 4.0,
+    "auto_executable": false,
+    "auto_execution_reasoning": "Auto-send info request path (C) does not apply because mixed-eligibility cases require expert judgment on the first contact. While the mixed-eligibility-template rule IS listed in MECHANICAL_INFO_REQUEST_RULES, this campaign involves a nuanced fi sabilillah determination (masjid construction vs. direct youth aid) that benefits from zakat expert review to ensure the template language correctly captures the policy distinction. The zakat assessment confidence of 0.92 meets the ≥0.90 threshold, but the judgment-required nature of splitting a dual-purpose campaign between infrastructure and direct aid disqualifies it from autonomous execution.",
+    "auto_executed_at": null
+  },
+  "pending_info_request": {
+    "request_id": "C002-IR-001",
+    "triggered_by_rules": [
+      "mixed_eligibility_zakat_sadaqah_split_required"
+    ],
+    "items": [
+      {
+        "item_type": "mixed_eligibility_wording_revision",
+        "description": "Please add the following wording to your campaign story under a new section titled 'Use of Zakat vs. Sadaqah Funds':\n\n\"All Zakat donations will go towards the year-long youth mentorship program, providing tutoring, Islamic education, materials, snacks, and transportation for 60 low-income Muslim children. All other donations will be considered Sadaqah and will go towards the construction of the expanded prayer hall to double our Friday capacity.\"\n\nYou may adjust the wording slightly to fit your campaign's voice, but the key distinction must remain clear: Zakat funds are directed exclusively to the youth program (which serves low-income Muslim children directly), while Sadaqah supports both the youth program and the masjid construction.",
+        "why_needed": "Your campaign requests Zakat eligibility, but it combines two types of uses: (1) masjid construction ($130k), which is community infrastructure that does not transfer direct ownership to individuals, and (2) a youth program ($50k) serving 60 low-income Muslim children. Under LaunchGood's Zakat Policy, community infrastructure projects are not Zakat-verifiable because they do not create direct individual benefit. However, the youth program IS Zakat-eligible under the contemporary fi sabilillah view because it alleviates poverty and promotes Islamic education for needy Muslims. To preserve Zakat integrity while keeping both components in your campaign, LaunchGood requires the mixed-eligibility template so donors can direct their Zakat exclusively to the eligible use (youth program) and their Sadaqah to either or both uses.",
+        "accepts_formats": [
+          "text update to campaign story",
+          "screenshot of revised campaign page"
+        ],
+        "required": true
+      },
+      {
+        "item_type": "beneficiary_count_and_profile",
+        "description": "Please provide additional detail on how the 60 low-income Muslim children for the youth mentorship program are identified and selected. Specifically:\n\n1. What is the income threshold or criteria used to determine 'low-income' eligibility?\n2. What is the referral and verification process (e.g., do families submit income documentation, are referrals made by imams or community leaders, etc.)?\n3. Are the 60 children already identified, or will they be selected after funding?\n\nYou can provide this information in a brief paragraph (3-5 sentences) that we can add to your campaign story or keep on file for donor transparency.",
+        "why_needed": "For Zakat-eligible campaigns serving 'low-income' or 'needy' beneficiaries, LaunchGood requires clear criteria and a verification process to ensure Zakat funds reach those who qualify under Islamic law. This protects both you (the organizer) and donors by demonstrating that the youth program serves the intended recipients. The current campaign mentions 'community referrals' but does not specify the income threshold or verification method, which is necessary for Zakat transparency.",
+        "accepts_formats": [
+          "text description (email or document)",
+          "PDF of program eligibility criteria",
+          "screenshot of internal policy"
+        ],
+        "required": true
+      }
+    ],
+    "draft_message": "As-salamu alaykum wa rahmatullahi wa barakatuh,\n\nJazakAllah khair for submitting your campaign to expand Masjid Al-Salaam's prayer hall and launch a youth mentorship program. May Allah ﷻ bless this effort to serve the Detroit Muslim community and nurture the next generation of believers.\n\nWe've reviewed your campaign and are excited to support it. However, because your campaign requests Zakat eligibility and combines two distinct uses of funds—masjid construction and direct aid to low-income children—we need a small revision to ensure Zakat integrity for your donors.\n\n**What we need from you:**\n\n1. **Add mixed-eligibility wording to your campaign story.** Please create a new section titled \"Use of Zakat vs. Sadaqah Funds\" and include the following language (you may adjust slightly to fit your voice, but the core distinction must remain):\n\n   *\"All Zakat donations will go towards the year-long youth mentorship program, providing tutoring, Islamic education, materials, snacks, and transportation for 60 low-income Muslim children. All other donations will be considered Sadaqah and will go towards the construction of the expanded prayer hall to double our Friday capacity.\"*\n\n   **Why this matters:** Under LaunchGood's Zakat Policy, community infrastructure projects (like masjid construction) do not transfer direct ownership to individuals and are therefore not Zakat-verifiable. However, your youth program—which serves 60 low-income Muslim children directly—IS Zakat-eligible under the contemporary fi sabilillah view because it alleviates poverty and promotes Islamic education for needy Muslims. By separating the two uses, donors can confidently direct their Zakat to the youth program while their Sadaqah supports both the youth program and the masjid expansion. This keeps your campaign fully live and honors the fiqh distinctions that protect your donors' Zakat obligations.\n\n2. **Clarify the beneficiary selection process for the youth program.** Please provide a brief description (3-5 sentences) of:\n   - The income threshold or criteria used to identify \"low-income\" children\n   - The referral and verification process (e.g., do families submit documentation? Are referrals made by imams or community leaders?)\n   - Whether the 60 children are already identified or will be selected after funding\n\n   **Why this matters:** For Zakat-eligible campaigns, LaunchGood requires clear beneficiary criteria and a verification process to ensure Zakat funds reach those who qualify under Islamic law. This transparency protects both you and your donors and demonstrates that the youth program serves the intended recipients. You can send this information via email or add it to your campaign story—either works for us.\n\n**Next steps:**\n\nOnce you've made the wording update and provided the beneficiary details, reply to this email or update your campaign page directly (if you have edit access). Our Zakat Experts team will review and move your campaign forward quickly, insha'Allah.\n\nIf you have any questions or need help with the wording, please don't hesitate to reach out. We're here to support you in serving the ummah.\n\nJazakAllah khair for your patience and for the beautiful work you're doing at Masjid Al-Salaam. May Allah ﷻ grant you success in this campaign and accept it as sadaqah jariyah for all involved.\n\nMa'a salamah,\n\n**LaunchGood Zakat Experts Team**  \nzakat@launchgood.com",
+    "estimated_review_time_saved_hours": 0.0,
+    "auto_send_eligible": false,
+    "auto_send_reasoning": "Auto-send is not eligible because this case involves nuanced fi sabilillah determination (distinguishing community infrastructure from direct aid to needy individuals) and requires zakat expert judgment to ensure the template language correctly captures the policy distinction, even though the mixed-eligibility-template rule is mechanical and zakat confidence is 0.92.",
+    "auto_sent_at": null,
+    "recall_deadline": null,
+    "is_followup": false
+  },
+  "info_response_history": [],
+  "reassignment_history": [],
+  "public_summary": "Expand Masjid Al-Salaam's prayer hall capacity and launch a year-long youth mentorship program providing tutoring and Islamic education to 60 low-income Muslim children in Detroit.",
+  "public_zakat_badge_eligible": false,
+  "public_donor_toggles": []
+}

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanah Tazkiyah · Your fundraiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #FAF7F1;
+  --bg-2: #F4F0E6;
+  --surface: #FFFFFF;
+  --surface-warm: #FCFAF4;
+  --ink: #1A1814;
+  --ink-2: #4A453D;
+  --ink-3: #7A746A;
+  --ink-4: #A8A296;
+  --hairline: #E8E1D2;
+  --hairline-strong: #D4CBB8;
+  --accent: #2D5F4B;
+  --accent-soft: #E6EDE8;
+  --accent-ink: #1F4434;
+  --warn: #B8623E;
+  --warn-soft: #F5E8E0;
+  --warn-ink: #8B3E1F;
+  --calm: #4A6B82;
+  --calm-soft: #E5ECF1;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.012) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 70%, rgba(0,0,0,0.012) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Top bar ─────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 48px;
+}
+
+.lg-wordmark { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; font-variation-settings: 'opsz' 144; }
+.lg-wordmark em { font-style: italic; color: var(--accent); font-weight: 400; }
+.nav-links { display: flex; gap: 24px; font-size: 13px; color: var(--ink-2); }
+.nav-links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color 0.15s; }
+.nav-links a:hover { border-bottom-color: var(--ink-2); }
+.user { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+
+/* ─── Welcome ────────────────────── */
+.welcome {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink-3);
+  font-style: italic;
+  margin-bottom: 8px;
+  letter-spacing: -0.005em;
+  font-variation-settings: 'opsz' 144;
+  animation: fadeUp 0.4s ease-out;
+}
+
+/* ─── Campaign header ───────────────── */
+.campaign-header { margin-bottom: 40px; animation: fadeUp 0.5s ease-out 0.05s both; }
+.campaign-title { font-family: var(--font-display); font-size: 42px; font-weight: 380; letter-spacing: -0.025em; line-height: 1.1; font-variation-settings: 'opsz' 144; margin-bottom: 20px; max-width: 760px; }
+.campaign-meta { display: flex; gap: 20px; font-size: 13px; color: var(--ink-2); align-items: center; flex-wrap: wrap; }
+.meta-item { display: flex; align-items: baseline; gap: 6px; }
+.meta-label { color: var(--ink-3); font-size: 12px; }
+.meta-value { font-family: var(--font-mono); font-size: 12px; }
+.meta-dot { width: 3px; height: 3px; background: var(--ink-4); border-radius: 50%; display: inline-block; }
+
+/* ─── Status card ──────────────────── */
+.status-card {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 2px;
+  padding: 32px 36px;
+  margin-bottom: 40px;
+  position: relative;
+  animation: fadeUp 0.5s ease-out 0.1s both;
+}
+
+.status-card::before { content: ''; position: absolute; top: -1px; left: 36px; width: 24px; height: 2px; background: var(--accent); }
+
+.status-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-4); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+
+.status-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(45, 95, 75, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(45, 95, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 95, 75, 0); }
+}
+
+.status-title { font-family: var(--font-display); font-size: 28px; font-weight: 380; letter-spacing: -0.02em; font-variation-settings: 'opsz' 144; margin-bottom: 16px; font-style: italic; }
+.status-title em { color: #C9D4CE; }
+
+.status-body { font-family: var(--font-display); font-size: 16px; line-height: 1.6; color: rgba(250, 247, 241, 0.88); font-weight: 380; letter-spacing: -0.005em; font-style: italic; max-width: 640px; }
+
+.status-meta { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+.status-meta-text { font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
+
+/* ─── Timeline ───────────────────── */
+.timeline {
+  background: var(--surface-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 24px 28px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.5s ease-out 0.15s both;
+}
+
+.timeline-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.timeline-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+.timeline-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+
+.timeline-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; }
+.timeline-step { position: relative; padding: 0 10px; border-left: 1px solid var(--hairline); }
+.timeline-step:first-child { border-left: none; padding-left: 0; }
+
+.timeline-step-state { font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.timeline-step-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); margin-bottom: 8px; }
+.timeline-step-desc { font-size: 12px; color: var(--ink-2); font-family: var(--font-display); letter-spacing: -0.005em; font-style: italic; font-weight: 380; line-height: 1.4; }
+
+.timeline-step.done .timeline-step-state { color: var(--accent); }
+.timeline-step.done .timeline-step-desc { color: var(--ink); font-style: normal; }
+.timeline-step.current { padding-bottom: 20px; }
+.timeline-step.current::after { content: ''; position: absolute; bottom: -18px; left: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.timeline-step.current .timeline-step-state { color: var(--accent); font-weight: 600; }
+.timeline-step.current .timeline-step-desc { font-style: normal; color: var(--ink); }
+.timeline-step.pending .timeline-step-state { color: var(--ink-4); }
+.timeline-step.pending .timeline-step-desc { color: var(--ink-4); }
+
+/* ─── Section heading ─────────────── */
+.section-heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-heading::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+
+/* ─── Verification checklist ───────── */
+.verification { margin-bottom: 40px; animation: fadeUp 0.5s ease-out 0.2s both; }
+
+.verification-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 28px 32px;
+}
+
+.verification-intro {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  margin-bottom: 24px;
+  font-weight: 380;
+  max-width: 620px;
+}
+.verification-intro em { font-style: italic; color: var(--accent-ink); }
+
+.check-item {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+}
+.check-item:last-child { border-bottom: none; }
+
+.check-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+}
+.check-icon.done { background: var(--accent-soft); color: var(--accent-ink); }
+.check-icon.pending { background: var(--warn-soft); color: var(--warn-ink); }
+
+.check-name { font-size: 15px; color: var(--ink); font-weight: 500; }
+.check-detail { font-size: 13px; color: var(--ink-3); margin-top: 2px; font-family: var(--font-display); font-style: italic; letter-spacing: -0.003em; }
+
+.check-status {
+  font-family: var(--font-mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 4px 10px; border-radius: 2px;
+}
+.check-status.done { background: var(--accent-soft); color: var(--accent-ink); }
+.check-status.pending { background: var(--warn-soft); color: var(--warn-ink); }
+
+/* ─── Documents section (NEW) ──────── */
+.documents { margin-bottom: 40px; animation: fadeUp 0.5s ease-out 0.225s both; }
+
+.documents-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 28px 32px;
+}
+
+.documents-intro {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-2);
+  font-style: italic;
+  margin-bottom: 20px;
+  letter-spacing: -0.003em;
+  line-height: 1.55;
+  max-width: 600px;
+}
+
+.docs-list { display: flex; flex-direction: column; gap: 12px; }
+
+.doc-card {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--surface-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.doc-card:hover { border-color: var(--hairline-strong); background: var(--bg-2); }
+
+.doc-icon {
+  width: 50px; height: 60px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-2);
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 8px;
+  border-radius: 1px;
+}
+
+.doc-icon::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 11px; height: 11px;
+  background: var(--hairline-strong);
+  clip-path: polygon(0 0, 100% 100%, 100% 0);
+}
+
+.doc-icon.pdf::before { background: var(--warn); }
+.doc-icon.img::before { background: var(--calm); }
+
+.doc-icon-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.doc-icon.pdf .doc-icon-label { color: var(--warn-ink); }
+.doc-icon.img .doc-icon-label { color: var(--calm); }
+
+.doc-name { font-size: 14px; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+.doc-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-status {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: -0.005em;
+}
+
+.doc-status.verified {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.doc-actions { display: flex; gap: 6px; }
+
+.doc-action-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: -0.005em;
+}
+
+.doc-action-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.doc-action-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.doc-action-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+.docs-footer-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dotted var(--hairline);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: -0.003em;
+}
+
+.docs-footer-note a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* ─── Submission summary ───────────── */
+.submission-summary {
+  background: var(--surface-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 0;
+  margin-bottom: 40px;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease-out 0.25s both;
+}
+
+.submission-header { padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background 0.15s; }
+.submission-header:hover { background: var(--bg-2); }
+.submission-title { font-family: var(--font-display); font-size: 17px; font-weight: 400; letter-spacing: -0.01em; }
+.submission-toggle { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+
+.submission-body { display: none; padding: 0 28px 28px; border-top: 1px solid var(--hairline); }
+.submission-summary.open .submission-body { display: block; }
+
+.submission-field { padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.submission-field:last-child { border-bottom: none; }
+.submission-field-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 6px; }
+.submission-field-value { font-size: 14px; color: var(--ink); line-height: 1.55; }
+.submission-field-value.serif { font-family: var(--font-display); font-size: 15px; letter-spacing: -0.005em; font-weight: 380; }
+
+/* ─── What's next ──────────────────── */
+.next-up {
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+  border-radius: 2px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.5s ease-out 0.3s both;
+}
+
+.next-up-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); margin-bottom: 12px; }
+.next-up-body { font-family: var(--font-display); font-size: 17px; line-height: 1.6; color: var(--accent-ink); letter-spacing: -0.005em; font-weight: 380; max-width: 600px; }
+.next-up-body strong { font-weight: 500; }
+
+.next-up-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(45, 95, 75, 0.15); font-size: 13px; color: var(--accent-ink); display: flex; gap: 24px; }
+.next-up-footer a { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; font-weight: 500; }
+
+/* ─── Support footer ───────────────── */
+.support-footer { text-align: center; padding: 32px 0 48px; border-top: 1px solid var(--hairline); margin-top: 24px; animation: fadeUp 0.5s ease-out 0.35s both; }
+.support-footer p { font-family: var(--font-display); font-style: italic; font-size: 14px; color: var(--ink-3); margin-bottom: 8px; letter-spacing: -0.005em; }
+.support-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink-3); padding-bottom: 1px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.ornament { text-align: center; font-family: var(--font-mono); color: var(--ink-4); font-size: 14px; margin: 24px 0; letter-spacing: 0.5em; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ─── Top bar ───────────────────── -->
+  <div class="topbar">
+    <div class="lg-wordmark">Amanah <em>Tazkiyah</em></div>
+    <div class="nav-links">
+      <a href="#">My fundraisers</a>
+      <a href="#">Browse causes</a>
+      <a href="#">Donate</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="user">signed in · y.ahmad@gmail.com</div>
+  </div>
+
+  <!-- ─── Welcome ─────────────────── -->
+  <div class="welcome">As-salamu alaykum, Yusuf —</div>
+
+  <!-- ─── Campaign header ───────────── -->
+  <div class="campaign-header">
+    <h1 class="campaign-title">Help my family survive in Gaza</h1>
+    <div class="campaign-meta">
+      <div class="meta-item"><span class="meta-label">Goal</span><span class="meta-value">$15,000 USD</span></div>
+      <span class="meta-dot"></span>
+      <div class="meta-item"><span class="meta-label">Submitted</span><span class="meta-value">21 May · 11:15 GMT</span></div>
+      <span class="meta-dot"></span>
+      <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value" style="color: var(--accent-ink);">Under final review</span></div>
+    </div>
+  </div>
+
+  <!-- ─── Status card ───────────────── -->
+  <div class="status-card">
+    <div class="status-label">
+      <span class="status-pulse"></span>
+      Your response is being reviewed
+    </div>
+    <div class="status-title">We received everything — <em>we're with you</em></div>
+    <div class="status-body">Thank you for getting your documents to us so quickly. Our team is doing a final check on your fund breakdown — we may reach back out with one quick clarification, or we'll go ahead and approve your campaign within the next hour, inshaAllah.</div>
+    <div class="status-meta">
+      <div class="status-meta-text">All updates appear here. We'll also email yusuf.a@gmail.com.</div>
+      <div class="status-meta-text">expected to go live · within 1 hour</div>
+    </div>
+  </div>
+
+  <!-- ─── Timeline ─────────────────── -->
+  <div class="timeline">
+    <div class="timeline-header">
+      <div class="timeline-label">Where we are</div>
+      <div class="timeline-meta">total elapsed · 40 min</div>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-step done"><div class="timeline-step-state">Submitted</div><div class="timeline-step-time">11:15</div><div class="timeline-step-desc">You submitted your fundraiser</div></div>
+      <div class="timeline-step done"><div class="timeline-step-state">Reviewed</div><div class="timeline-step-time">11:15</div><div class="timeline-step-desc">Our system reviewed in seconds</div></div>
+      <div class="timeline-step done"><div class="timeline-step-state">We asked you</div><div class="timeline-step-time">11:15</div><div class="timeline-step-desc">Standard documents for Gaza fundraisers</div></div>
+      <div class="timeline-step done"><div class="timeline-step-state">You replied</div><div class="timeline-step-time">11:55</div><div class="timeline-step-desc">Partner letter, ID, breakdown, beneficiaries</div></div>
+      <div class="timeline-step current"><div class="timeline-step-state">Team reviewing</div><div class="timeline-step-time">11:55 · now</div><div class="timeline-step-desc">Final check on your fund details</div></div>
+      <div class="timeline-step pending"><div class="timeline-step-state">Live</div><div class="timeline-step-time">—</div><div class="timeline-step-desc">Your fundraiser accepts donations</div></div>
+    </div>
+  </div>
+
+  <!-- ─── Verification checklist ──── -->
+  <div class="verification">
+    <div class="section-heading">Your verification</div>
+    <div class="verification-card">
+      <div class="verification-intro">
+        Because Gaza is a high-risk humanitarian region, we ask all personal fundraisers to confirm a few details. You've sent us almost everything we need — <em>here's where each item stands.</em>
+      </div>
+
+      <div class="check-item">
+        <div class="check-icon done">✓</div>
+        <div>
+          <div class="check-name">Charity partner (PCRF)</div>
+          <div class="check-detail">Your partnership with the Palestine Children's Relief Fund is verified.</div>
+        </div>
+        <div class="check-status done">Verified</div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-icon done">✓</div>
+        <div>
+          <div class="check-name">Photo ID</div>
+          <div class="check-detail">Your Illinois driver's license has been accepted.</div>
+        </div>
+        <div class="check-status done">Verified</div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-icon pending">◐</div>
+        <div>
+          <div class="check-name">Fund distribution</div>
+          <div class="check-detail">$10,000 is fully detailed by category. We may circle back about how the remaining $5,000 will be used — PCRF can decide exact amounts later, we just need to know the broad categories.</div>
+        </div>
+        <div class="check-status pending">Almost there</div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-icon done">✓</div>
+        <div>
+          <div class="check-name">Beneficiary details</div>
+          <div class="check-detail">Cousin Ahmad's family in Deir al-Balah and his sister-in-law's family in Khan Younis — confirmed.</div>
+        </div>
+        <div class="check-status done">Verified</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── Documents section (NEW) ─── -->
+  <div class="documents">
+    <div class="section-heading">Your documents</div>
+    <div class="documents-card">
+      <div class="documents-intro">
+        Everything you've shared with us. You can view or download anything at any time — and if we need a replacement, you'll see a clear button to upload again.
+      </div>
+
+      <div class="docs-list">
+
+        <div class="doc-card">
+          <div class="doc-icon pdf"><span class="doc-icon-label">PDF</span></div>
+          <div>
+            <div class="doc-name">PCRF Attestation Letter — May 2026</div>
+            <div class="doc-meta">
+              <span>Uploaded 21 May · 11:54 GMT</span>
+              <span class="doc-status verified">Verified</span>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-action-btn primary">View</button>
+            <button class="doc-action-btn">Download</button>
+            <button class="doc-action-btn">Replace</button>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-icon img"><span class="doc-icon-label">IMG</span></div>
+          <div>
+            <div class="doc-name">Driver's License (front)</div>
+            <div class="doc-meta">
+              <span>Uploaded 21 May · 11:54 GMT</span>
+              <span class="doc-status verified">Verified</span>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-action-btn primary">View</button>
+            <button class="doc-action-btn">Download</button>
+            <button class="doc-action-btn">Replace</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="docs-footer-note">
+        Need to add something? <a href="#">Upload a new document</a> — we'll review it within an hour.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Your submission ──────────── -->
+  <div class="submission-summary" id="submissionWrap">
+    <div class="submission-header" onclick="document.getElementById('submissionWrap').classList.toggle('open')">
+      <div class="submission-title">Your fundraiser, as submitted</div>
+      <div class="submission-toggle">view your submission ↓</div>
+    </div>
+    <div class="submission-body">
+      <div class="submission-field">
+        <div class="submission-field-label">Title</div>
+        <div class="submission-field-value serif">Help my family survive in Gaza</div>
+      </div>
+      <div class="submission-field">
+        <div class="submission-field-label">Tagline</div>
+        <div class="submission-field-value">My cousins are trapped in Gaza with no food. Please help.</div>
+      </div>
+      <div class="submission-field">
+        <div class="submission-field-label">Goal &amp; impact</div>
+        <div class="submission-field-value">$15,000 USD · Gaza, Palestine · Emergency Response · 30 days</div>
+      </div>
+      <div class="submission-field">
+        <div class="submission-field-label">Your story</div>
+        <div class="submission-field-value serif" style="white-space: pre-line; line-height: 1.6;">I am a Palestinian-American living in Chicago.
+
+My cousins and their families in Gaza need food, water, and a safer place to stay.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── What's next ─────────────── -->
+  <div class="next-up">
+    <div class="next-up-label">What's next</div>
+    <div class="next-up-body">
+      We'll be back to you <strong>within the hour</strong>. Either your campaign will go live, or we'll send a quick note about the $5,000 fund detail. Either way, <strong>no further action is needed from you right now.</strong>
+    </div>
+    <div class="next-up-footer">
+      <a href="#">Edit your campaign while you wait</a>
+      <a href="#">Email our team</a>
+    </div>
+  </div>
+
+  <div class="ornament">◈ · · · · ◈</div>
+
+  <!-- ─── Support footer ─────────── -->
+  <div class="support-footer">
+    <p>If something looks wrong or you'd like to talk to a person,<br>
+    we're here — <a href="mailto:support@amanahtazkiyah.com">support@amanahtazkiyah.com</a></p>
+  </div>
+
+</div>
+
+</body>
+</html>
