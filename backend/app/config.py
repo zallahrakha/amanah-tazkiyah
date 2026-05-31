@@ -12,6 +12,18 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5433/amanah_tazkiyah"
 
+    @property
+    def sqlalchemy_url(self) -> str:
+        # Hosted Postgres providers (Railway, Supabase, Heroku) emit
+        # plain `postgresql://`. SQLAlchemy's async stack requires the
+        # `+asyncpg` driver suffix — normalize once here.
+        url = self.database_url
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql://", 1)
+        if url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return url
+
     voyage_api_key: str = ""
     embedding_model: str = "voyage-3"
     embedding_dims: int = 1024

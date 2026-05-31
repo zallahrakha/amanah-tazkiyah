@@ -33,7 +33,9 @@ def _to_asyncpg_dsn(url: str) -> str:
     )
 
 
-async def apply_schema(dsn: str) -> None:
+async def apply_schema(dsn: str) -> bool:
+    """Returns True if schema was freshly applied, False if it already
+    existed (so the caller knows whether to stamp at baseline)."""
     print("→ applying schema.sql …", flush=True)
     conn = await asyncpg.connect(dsn)
     try:
@@ -42,22 +44,46 @@ async def apply_schema(dsn: str) -> None:
         )
         if existing:
             print("  schema already present, skipping", flush=True)
-            return
+            return False
         await conn.execute(SCHEMA_PATH.read_text())
         print("  schema applied", flush=True)
+        return True
     finally:
         await conn.close()
 
 
-async def stamp_alembic() -> None:
-    print("→ stamping alembic at head …", flush=True)
-    proc = await asyncio.create_subprocess_exec(
-        "alembic", "stamp", "head",
-        cwd=str(BACKEND_ROOT),
-    )
+async def _run(*cmd: str) -> None:
+    proc = await asyncio.create_subprocess_exec(*cmd, cwd=str(BACKEND_ROOT))
     await proc.wait()
     if proc.returncode != 0:
-        raise SystemExit(f"alembic stamp failed: rc={proc.returncode}")
+        raise SystemExit(f"{cmd[0]} failed: rc={proc.returncode}")
+
+
+async def alembic_align(fresh: bool) -> None:
+    """Bring alembic_version into sync with reality.
+
+    fresh=True (we just applied schema.sql): stamp at the baseline so
+    alembic knows the initial schema is in place, then upgrade to head
+    to apply any later deltas (e.g. 0002_record_json).
+
+    fresh=False (DB already had tables): if alembic_version exists,
+    just upgrade head; otherwise stamp at baseline first (handles
+    DBs created before the alembic_version table existed)."""
+    dsn = _to_asyncpg_dsn(settings.database_url)
+    conn = await asyncpg.connect(dsn)
+    try:
+        has_version = await conn.fetchval(
+            "SELECT to_regclass('public.alembic_version')"
+        )
+    finally:
+        await conn.close()
+
+    if fresh or not has_version:
+        print("→ stamping alembic at 0001_initial_schema …", flush=True)
+        await _run("alembic", "stamp", "0001_initial_schema")
+
+    print("→ alembic upgrade head …", flush=True)
+    await _run("alembic", "upgrade", "head")
 
 
 async def main() -> int:
@@ -75,9 +101,11 @@ async def main() -> int:
 
     dsn = _to_asyncpg_dsn(settings.database_url)
 
-    if not args.skip_schema:
-        await apply_schema(dsn)
-        await stamp_alembic()
+    if args.skip_schema:
+        fresh = False
+    else:
+        fresh = await apply_schema(dsn)
+    await alembic_align(fresh=fresh)
 
     print("→ seeding organizers/campaigns/registry/sanctions …", flush=True)
     from app.db.seed import seed
